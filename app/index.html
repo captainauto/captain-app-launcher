@@ -1670,7 +1670,7 @@
       <div id="adminTab-referral" class="hidden">
         <div class="card">
           <strong>지사간 인센티브 정산</strong>
-          <p class="muted" style="margin-top:4px;">다른 지점에서 넘겨받아 시공한 건은 그 건 마진의 20%를 넘겨준 지점에 드립니다. 기록 입력의 <b>넘겨준 지점</b> 체크로 잡히고, 장부 날짜 기준 <b>한 달 단위</b>로 정리합니다(무상·마진 없는 건 제외). 서로 주고받을 돈은 상계해서 한 줄로 정리하고, <b>매월 1일 아침에 지난달 정산표가 각 지점 관리자에게 자동으로 갑니다.</b> 2026년 11월 1일 건부터 적용됩니다.</p>
+          <p class="muted" style="margin-top:4px;">다른 지점에서 넘겨받아 시공한 건은 그 건 마진의 20%를 넘겨준 지점에 드립니다. 기록 입력의 <b>넘겨준 지점</b> 체크로 잡히고, 장부 날짜 기준 <b>한 달 단위</b>로 정리합니다(무상·마진 없는 건 제외). <b>2026년 11월분부터 ① 최종 정산은 지사간 인센티브 + 본사 프리랜서(프리랜서비 + 지점 자재비) + 가맹비를 지점 쌍마다 합쳐 상계한 금액</b>입니다. 매월 1일 아침 지난달 정산이 확정되어 각 본·지사 관리자에게 앱 팝업과 메일로 가고, <b>받는 지점이 팝업에서 [입금 확인]을 누를 때까지 매일 다시 알립니다.</b> 2026년 11월 1일 건부터 적용됩니다.</p>
           <div class="row" style="margin-top:8px;max-width:420px;">
             <input id="referralMonth" type="month" />
             <button class="btn-outline" onclick="loadReferralSettlement()">조회</button>
@@ -1685,7 +1685,7 @@
             </table>
           </div>
 
-          <h4 style="margin:16px 0 6px;">② 지점별 합계</h4>
+          <h4 style="margin:16px 0 6px;">② 지점별 합계(최종)</h4>
           <div class="table-wrap">
             <table>
               <thead><tr><th>지점</th><th>보낼 돈</th><th>받을 돈</th><th>차액</th></tr></thead>
@@ -1693,7 +1693,7 @@
             </table>
           </div>
 
-          <h4 style="margin:16px 0 6px;">③ 건별 내역</h4>
+          <h4 style="margin:16px 0 6px;">③ 지사간 인센티브 건별 내역</h4>
           <div class="table-wrap">
             <table>
               <thead><tr><th>날짜</th><th>시공 지점</th><th>넘겨준 지점</th><th>주소</th><th>내용</th><th>마진</th><th>인센티브(20%)</th></tr></thead>
@@ -1702,7 +1702,7 @@
           </div>
 
           <div id="referralFreelanceWrap" class="hidden">
-            <h4 style="margin:16px 0 6px;">④ 본사 프리랜서 — 본사가 지점에 보낼 돈</h4>
+            <h4 style="margin:16px 0 6px;">④ 본사 프리랜서 건별 — 프리랜서비 + 지점 자재비</h4>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>날짜</th><th>지점</th><th>주소</th><th>내용</th><th>프리랜서비(50%)</th><th>지점 자재비</th><th>보낼 돈</th></tr></thead>
@@ -1712,7 +1712,7 @@
           </div>
 
           <div id="referralSendWrap" class="hidden" style="margin-top:12px;">
-            <button class="btn-primary" onclick="sendReferralNotice()">각 지점에 정산표 지금 다시 보내기</button>
+            <button class="btn-primary" onclick="sendReferralNotice()">입금 확인 안 된 지점에 정산 알림 지금 다시 보내기</button>
             <div id="referralSendResult" class="muted" style="margin-top:6px;"></div>
           </div>
         </div>
@@ -2040,6 +2040,18 @@
       </label>
       <div style="margin-top:12px;">
         <button class="btn-primary" style="width:100%" onclick="closeFeeNotice_()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 최종 정산(V57.43) — 지사간 인센티브 + 본사 프리랜서 + 가맹비 상계. 입금 확인 전까지 하루 한 번(Script2 maybeShowSettleNotice_) -->
+  <div id="settleNoticeModal" class="modal-backdrop hidden" style="z-index:141;">
+    <div class="modal" style="max-width:420px;">
+      <h3 style="margin-top:0;">💱 지난달 최종 정산</h3>
+      <div id="settleNoticeBody"></div>
+      <div class="muted" style="font-size:12px;">지사간 인센티브·본사 프리랜서·가맹비를 합쳐 서로 상계한 금액입니다. 자세한 내역은 💱 탭.</div>
+      <div style="margin-top:12px;">
+        <button class="btn-outline" style="width:100%" onclick="closeSettleNotice_()">닫기 (내일 다시 알림)</button>
       </div>
     </div>
   </div>
@@ -2553,9 +2565,9 @@
   // 이 값이 있으면 Script1.html의 RUN()이 google.script.run 대신 doPost JSON API로 나간다.
   window.__API_BASE__ = "https://script.google.com/macros/s/AKfycby-npBgC32jFnKU74bx7gzFUBvuNctt8POBqBnWo9NsbfPuo6MjODDZ6dZvnBtwC9lf/exec";
 </script>
-<script src="script1.js?v=V57.42"></script>
-<script src="script2.js?v=V57.42"></script>
-<script src="script3.js?v=V57.42"></script>
+<script src="script1.js?v=V57.43"></script>
+<script src="script2.js?v=V57.43"></script>
+<script src="script3.js?v=V57.43"></script>
 </body>
 </html>
 
