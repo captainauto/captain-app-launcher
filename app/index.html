@@ -1676,6 +1676,7 @@
             <button class="btn-outline" onclick="loadReferralSettlement()">조회</button>
           </div>
           <div id="referralNotice" class="muted" style="margin-top:8px;"></div>
+          <div id="referralLockInfo" class="hidden" style="margin-top:8px;font-size:13px;padding:8px 10px;background:#f1f5f9;border-radius:8px;"></div>
 
           <h4 style="margin:16px 0 6px;">① 최종 정산 — 누가 누구에게 얼마</h4>
           <div class="table-wrap">
@@ -1739,6 +1740,7 @@
         <div class="card">
           <div class="row" style="align-items:center;flex-wrap:wrap;">
             <strong style="flex:1;">📊 월별 매출·마진 추이</strong>
+            <button id="statsRecalcBtn" class="btn-outline hidden" style="flex:0 0 auto;margin-right:6px;" onclick="statsRecalc_()" title="지난 기간 저장값을 버리고 장부에서 다시 계산합니다(시트를 직접 고친 뒤에)">🔄 다시 계산</button>
             <select id="statsRangeSel" style="flex:0 0 140px;" onchange="renderStatsAll_()">
               <option value="6">최근 6개월</option>
               <option value="12" selected>최근 12개월</option>
@@ -2565,9 +2567,9 @@
   // 이 값이 있으면 Script1.html의 RUN()이 google.script.run 대신 doPost JSON API로 나간다.
   window.__API_BASE__ = "https://script.google.com/macros/s/AKfycby-npBgC32jFnKU74bx7gzFUBvuNctt8POBqBnWo9NsbfPuo6MjODDZ6dZvnBtwC9lf/exec";
 </script>
-<script src="script1.js?v=V57.45"></script>
-<script src="script2.js?v=V57.45"></script>
-<script src="script3.js?v=V57.45"></script>
+<script src="script1.js?v=V57.46"></script>
+<script src="script2.js?v=V57.46"></script>
+<script src="script3.js?v=V57.46"></script>
 </body>
 </html>
 
