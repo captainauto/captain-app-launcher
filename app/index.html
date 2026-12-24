@@ -1901,7 +1901,7 @@
           <strong>견적서·거래명세서 관리</strong>
           <p class="muted" style="margin-top:4px;">지금까지 작성된 견적서·거래명세서를 검색해서 수정하거나 삭제할 수 있습니다. "오늘 작성한 문서"만 찾던 문서작성 팝업과 달리 전체 기간을 다룹니다.</p>
           <div class="row search-flt" style="margin-top:8px;">
-            <input id="docsMgKw" placeholder="거래처명" onkeydown="if(event.key==='Enter')loadDocsManageTab()" />
+            <input id="docsMgKw" placeholder="거래처명·내부 메모" onkeydown="if(event.key==='Enter')loadDocsManageTab()" />
             <select id="docsMgKind">
               <option value="">전체 종류</option>
               <option value="estimate">견적서</option>
@@ -2509,6 +2509,20 @@
         </label>
         <div id="docItemTotal" class="muted" style="margin-top:6px;text-align:right;"></div>
       </div>
+      <!-- V57.50 문서 하단 비고 — 품목 줄 '비고'와 달리 문서 전체에 대한 말(공사 기간·결제 조건·유의사항). PDF 합계 아래에 그려진다 -->
+      <div style="margin-top:10px;">
+        <strong style="font-size:14px;">비고(문서 하단)</strong> <span class="muted" style="font-size:11px;">(선택 — 공사 기간, 결제 조건, 유의사항 등. 비우면 PDF에 안 나옵니다)</span>
+        <textarea id="doc_note" rows="3" maxlength="1000" placeholder="예) 공사 기간: 1일&#10;결제: 시공 완료 후 계좌이체" style="margin-top:6px;width:100%;resize:vertical;font-family:inherit;font-size:14px;line-height:1.5;"></textarea>
+      </div>
+      <!-- V57.50 내부 메모 — 작성자(이 지점)만 보는 칸. PDF·이메일·지니 어디에도 안 나간다. 하단 비고와 헷갈리지 않게 회색 상자 + 점선 -->
+      <div style="margin-top:10px;padding:10px;border:1px dashed #9ca3af;border-radius:8px;background:#f3f4f6;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:14px;flex:0 0 auto;">🔒 내부 메모(작성자만)</strong>
+          <span style="font-size:11px;color:#b91c1c;flex:1 1 auto;">고객에게 안 보임 · PDF·이메일에 안 나감</span>
+          <button type="button" class="btn-outline" style="flex:0 0 auto;width:auto;padding:2px 10px;font-size:12px;" onclick="copyDocMemo()">복사</button>
+        </div>
+        <textarea id="doc_memo" rows="3" maxlength="1000" placeholder="예) 출입: 경비실 호출 후 카드키&#10;현장: 유리 두께 12T, 상부 레일 노후" style="margin-top:6px;width:100%;resize:vertical;font-family:inherit;font-size:14px;line-height:1.5;background:#ffffff;"></textarea>
+      </div>
       <div style="margin-top:16px;">
         <button id="docSubmitBtn" class="btn-primary" style="width:100%" onclick="submitDoc()">PDF 생성</button>
       </div>
@@ -2617,9 +2631,9 @@
   // 이 값이 있으면 Script1.html의 RUN()이 google.script.run 대신 doPost JSON API로 나간다.
   window.__API_BASE__ = "https://script.google.com/macros/s/AKfycby-npBgC32jFnKU74bx7gzFUBvuNctt8POBqBnWo9NsbfPuo6MjODDZ6dZvnBtwC9lf/exec";
 </script>
-<script src="script1.js?v=V57.49"></script>
-<script src="script2.js?v=V57.49"></script>
-<script src="script3.js?v=V57.49"></script>
+<script src="script1.js?v=V57.50"></script>
+<script src="script2.js?v=V57.50"></script>
+<script src="script3.js?v=V57.50"></script>
 </body>
 </html>
 
