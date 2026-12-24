@@ -2340,16 +2340,22 @@
     <div class="modal" style="max-width:560px;">
       <button class="close-x" onclick="document.getElementById('integratedReviewModal').classList.add('hidden')">✕</button>
       <h3>통합장부 검토</h3>
+      <!-- V57.52 날짜 먼저 고르기: 작성완료를 누르면 날짜와 [검토 시작]만 보이고, [검토 시작]을 눌러야 정렬·검토·캘린더 대조가 시작된다.
+           검토 중에 날짜를 바꾸면 다시 이 단계로 돌아온다(바꾼 날짜로 바로 서버를 부르지 않는다). -->
+      <div id="intReviewPickHint" class="muted" style="font-size:13px;">검토할 날짜를 고르고 [검토 시작]을 누르세요. 자정이 지났으면 어제 날짜를 고르면 됩니다.</div>
       <div class="row" style="margin:8px 0;">
-        <input id="intReviewDate" type="date" style="flex:1;" onchange="loadIntegratedReview_(this.value)" />
+        <input id="intReviewDate" type="date" style="flex:1;min-width:0;" onchange="onIntReviewDateChange_()" />
+        <button id="intReviewStartBtn" class="btn-primary" style="flex:0 0 auto;" onclick="startIntegratedReview_()">검토 시작</button>
       </div>
-      <div id="intReviewSummary" class="muted" style="margin:6px 0 12px;"></div>
-      <div id="intReviewIssues" style="max-height:340px;overflow-y:auto;"></div>
-      <!-- 캘린더(타임트리 사본)와 대조 — 검토 결과가 먼저 뜨고 이건 뒤따라 채워진다(V56.9) -->
-      <div id="intReviewCal" style="max-height:260px;overflow-y:auto;margin-top:10px;"></div>
-      <div class="row" style="margin-top:16px;">
-        <button class="btn-outline" style="flex:1;" onclick="document.getElementById('integratedReviewModal').classList.add('hidden')">수정하기</button>
-        <button class="btn-primary" style="flex:1;" onclick="finishIntegratedLedger_()">완료</button>
+      <div id="intReviewBody" class="hidden">
+        <div id="intReviewSummary" class="muted" style="margin:6px 0 12px;"></div>
+        <div id="intReviewIssues" style="max-height:340px;overflow-y:auto;"></div>
+        <!-- 캘린더(타임트리 사본)와 대조 — 검토 결과가 먼저 뜨고 이건 뒤따라 채워진다(V56.9) -->
+        <div id="intReviewCal" style="max-height:260px;overflow-y:auto;margin-top:10px;"></div>
+        <div class="row" style="margin-top:16px;">
+          <button class="btn-outline" style="flex:1;" onclick="document.getElementById('integratedReviewModal').classList.add('hidden')">수정하기</button>
+          <button class="btn-primary" style="flex:1;" onclick="finishIntegratedLedger_()">완료</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2631,9 +2637,9 @@
   // 이 값이 있으면 Script1.html의 RUN()이 google.script.run 대신 doPost JSON API로 나간다.
   window.__API_BASE__ = "https://script.google.com/macros/s/AKfycby-npBgC32jFnKU74bx7gzFUBvuNctt8POBqBnWo9NsbfPuo6MjODDZ6dZvnBtwC9lf/exec";
 </script>
-<script src="script1.js?v=V57.51"></script>
-<script src="script2.js?v=V57.51"></script>
-<script src="script3.js?v=V57.51"></script>
+<script src="script1.js?v=V57.52"></script>
+<script src="script2.js?v=V57.52"></script>
+<script src="script3.js?v=V57.52"></script>
 </body>
 </html>
 
